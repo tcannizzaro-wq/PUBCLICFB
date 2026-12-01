@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0D0F" />
+    <meta name="description" content="FitBeat: il tuo archivio fitness digitale. Schede di allenamento, piani alimentari, integrazione, misurazioni e progressi in un unico posto, con importazione intelligente di Excel, Word e PDF." />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FitBeat" />
+    <title>FitBeat · Fitness & Nutrition Tracker</title>
+    <script>
+      // apply the saved theme before first paint (no flash of the default theme)
+      try {
+        var t = JSON.parse(localStorage.getItem("fitbeat-theme-vars") || "null");
+        if (t && t.vars) {
+          var r = document.documentElement;
+          for (var k in t.vars) r.style.setProperty(k, t.vars[k]);
+          r.dataset.theme = t.id; r.dataset.glass = t.glass ? "on" : "off";
+          if (!t.dark) r.classList.remove("dark");
+          r.style.colorScheme = t.dark ? "dark" : "light";
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-DCBNcnlg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-h0IN_Cjb.css">
+  </head>
+  <body>
+    <div id="root">
+      <div style="font-family:system-ui,sans-serif;color:#e8eaed;background:#0B0D0F;min-height:100vh;padding:32px;box-sizing:border-box">
+        <h1 style="font-size:20px;margin:0 0 12px">FitBeat si sta caricando…</h1>
+        <p style="font-size:15px;line-height:1.6;opacity:.85;max-width:34em">
+          Se resti su questa schermata, l'app non si è avviata: <b>non va aperta con doppio clic su index.html</b>
+          (il browser lo blocca). Usa il file <b>AVVIA-FITBEAT.bat</b> (Windows) o <b>avvia-fitbeat.command</b> (Mac),
+          oppure apri il link del sito pubblicato.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
